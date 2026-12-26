@@ -1,7 +1,6 @@
 # app.R -- Copula Causal Lab: application entry point.  Start it from the project root with  shiny::runApp()
 # The file only composes the existing modules (R/mod_*.R); no module logic is duplicated here.
 suppressPackageStartupMessages({ library(shiny); library(bslib); library(plotly); library(DT) })
-setwd("E:/User/Gabriel/Unicamp/Mestrado/copula-causal-lab")
 source("R/load_order.R", local = TRUE, encoding = "UTF-8")
 load_app_files(".", environment())
 
