@@ -4,6 +4,14 @@ An interactive R Shiny application for learning to think causally and for explor
 *(observational versus interventional regimes, the stochastic intervention (X↓), sensitivity analysis under unmeasured confounding)*.
 The interface is in English. The first section is a guided course (an introduction and seven lessons); the other seven sections are interactive tools.
 
+## 🚀 Live Application
+
+The Copula Causal Lab is available online. You can access the interactive application directly in your browser:
+
+[**Launch Copula Causal Lab**](https://gabrielferraz-bit-copula-causal-lab.share.connect.posit.cloud)
+
+Explore interactive lessons on causal inference, DAGs, copula dependence modeling, structural causal models, interventions, and sensitivity analysis under unmeasured confounding.
+
 ## Requirements
 * R ≥ 4.3 (verified with R 4.3.3 on Ubuntu 24.04).
 * Required packages (versions verified): `shiny` 1.8.0, `bslib` 0.6.1, `plotly` 4.10.4, `DT` 0.31 (htmltools 0.5.7 and jsonlite 1.8.8 come with them).
