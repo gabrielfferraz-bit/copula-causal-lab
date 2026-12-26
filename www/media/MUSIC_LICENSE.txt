@@ -1,0 +1,37 @@
+MUSIC LICENSE / ATTRIBUTION
+===========================
+
+Track ........ Cozy Coffeehouse
+               (file: bensound-cozycoffeehouse.mp3; ID3 title: "Lunar Years - Cozy Coffehouse")
+Artist ....... Lunar Years
+Source ....... Bensound - https://www.bensound.com/free-music-for-videos
+Credit line .. Music by: Bensound.com/free-music-for-videos
+License code . Q8JHC2DIW2YICCUE
+
+License terms: https://www.bensound.com/free-music-for-videos
+(The terms are defined by Bensound. This file only records the license code and the credit line
+supplied with the license; please read the full terms at the link above.)
+
+HOW THE TRACK IS USED IN THIS PROJECT
+-------------------------------------
+Background music of "modularity_autonomy_causal_en_music.mp4" (English version of the video).
+Processing applied by tools/add_music.py (the video stream is NOT re-encoded):
+  - trimmed from 0:00 to the video length (68.9 s; the original track is 110.4 s)
+  - loudness normalized from -10.3 LUFS to -22 LUFS (soft background level)
+  - 2 s fade-in and 5 s fade-out (quadratic curve) ending in silence at the last frame
+The credit line and license code are also embedded in the MP4 "comment" metadata tag.
+
+WHEN YOU PUBLISH THE VIDEO
+--------------------------
+Paste this in the video description (or wherever the video is published):
+
+    Music by: Bensound.com/free-music-for-videos
+    License code: Q8JHC2DIW2YICCUE
+    Artist: Lunar Years
+
+Keep the license code: it is what identifies the license if a platform flags the music.
+
+NOTE ON REDISTRIBUTION
+----------------------
+The MP3 itself is NOT included in this ZIP. To rebuild the final video with music, put the track you
+downloaded from Bensound at  assets/music/bensound-cozycoffeehouse.mp3  and run  ./make_final_with_music.sh
