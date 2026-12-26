@@ -29,6 +29,11 @@ chk("I ui", "the Learn section contains the introduction pane and the seven less
 ids <- rx(html, '(?<= id=")[^"]+'); chk("I ui", sprintf("element ids are unique across the whole page (%d ids)", length(ids)), anyDuplicated(ids) == 0, paste(ids[duplicated(ids)], collapse = ","))
 chk("I ui", "the active-model selector offers the three sources and the D-vine label uses a regular hyphen", identical(unname(e$SOURCES), c("Structural equations", "Copula for (X,Z) + structural Y", "D-vine (X-Z-Y)")) && has(html, "D-vine (X-Z-Y)"))
 chk("I ui", "the technical-detail switch is in the page header", has(html, 'id="view_technical"'))
+dag_src <- paste(readLines("R/mod_dag.R", warn = FALSE, encoding = "UTF-8"), collapse = "\n")
+chk("I ui", "Simpson and Berkson DAGs are rendered in separate Plotly outputs (their layout annotations/shapes cannot collide in subplot)",
+    has(html, 'id="dag-simpson_dag"') && has(html, 'id="dag-berkson_dag"') &&
+      has(dag_src, 'output$simpson_dag <- renderPlotly(') && has(dag_src, 'output$berkson_dag <- renderPlotly(') &&
+      !grepl("subplot\\(", dag_src), dag_src)
 vt <- rx(html, "<video[^>]*>"); chk("I ui", "the page contains exactly one <video> with controls, preload=metadata, playsinline and no autoplay", length(vt) == 1 && grepl(" controls", vt) && has(vt, 'preload="metadata"') && grepl("playsinline", vt) && !grepl("autoplay", vt))
 chk("I ui", "the video source is the local MP4 through the range-capable route", has(html, '<source src="media-stream/modularity_autonomy_causal_en_music.mp4" type="video/mp4"'))
 
